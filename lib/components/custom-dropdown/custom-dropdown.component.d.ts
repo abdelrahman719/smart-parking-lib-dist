@@ -29,11 +29,7 @@ export declare class CustomDropdownComponent implements AfterViewChecked, OnChan
     filterText: string;
     filteredUserOptions: IUserLookup[];
     translationService: TranslationService;
-    private readonly overlayGap;
-    private readonly viewportEdgeGap;
-    private overlayListenersActive;
-    private positionFrame;
-    private readonly positionOverlayHandler;
+    private readonly fixedOverlay;
     ngOnInit(): void;
     ngOnChanges(changes: SimpleChanges): void;
     get selectedOption(): IDropdownOption | null;
@@ -46,11 +42,6 @@ export declare class CustomDropdownComponent implements AfterViewChecked, OnChan
     set reset(value: boolean);
     ngAfterViewChecked(): void;
     ngOnDestroy(): void;
-    private activateFixedOverlay;
-    private deactivateFixedOverlay;
-    private scheduleOverlayPosition;
-    private positionFixedOverlay;
-    private resetOverlayStyles;
     static ɵfac: i0.ɵɵFactoryDeclaration<CustomDropdownComponent, never>;
     static ɵcmp: i0.ɵɵComponentDeclaration<CustomDropdownComponent, "custom-dropdown", never, { "label": { "alias": "label"; "required": false; }; "labelClass": { "alias": "labelClass"; "required": false; }; "dropdownOptionsClass": { "alias": "dropdownOptionsClass"; "required": false; }; "dropdownHeaderClass": { "alias": "dropdownHeaderClass"; "required": false; }; "selectedClass": { "alias": "selectedClass"; "required": false; }; "dropdownContainerClass": { "alias": "dropdownContainerClass"; "required": false; }; "placeholder": { "alias": "placeholder"; "required": false; }; "enableFilter": { "alias": "enableFilter"; "required": false; }; "showClear": { "alias": "showClear"; "required": false; }; "openUp": { "alias": "openUp"; "required": false; }; "overlayMode": { "alias": "overlayMode"; "required": false; }; "options": { "alias": "options"; "required": true; }; "name": { "alias": "name"; "required": true; }; "value": { "alias": "value"; "required": true; }; "height": { "alias": "height"; "required": false; }; "userOptions": { "alias": "userOptions"; "required": false; }; "isUserMode": { "alias": "isUserMode"; "required": false; }; "reset": { "alias": "reset"; "required": false; }; }, { "valueChange": "valueChange"; "clear": "clear"; }, never, never, true, never>;
 }

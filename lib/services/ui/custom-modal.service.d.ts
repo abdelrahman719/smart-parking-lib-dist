@@ -16,6 +16,7 @@ export interface ModalOpenOptions<TInputs = unknown> {
     titleMarkerColor?: string;
     overlayClickClose?: boolean;
     showHeader?: boolean;
+    closeButtonDisabled?: boolean;
     headerTemplate?: TemplateRef<{
         $implicit: string;
         close: (result?: unknown) => void;

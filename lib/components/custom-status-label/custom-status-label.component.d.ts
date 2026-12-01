@@ -9,6 +9,8 @@ interface StyleDef {
     label: string;
 }
 export declare class CustomStatusLabelComponent {
+    /** Optional domain-specific translation key; omitted consumers retain the standard label. */
+    labelKey: string;
     status: string;
     uppercase: boolean;
     extraText: string;
@@ -16,6 +18,6 @@ export declare class CustomStatusLabelComponent {
     get key(): StatusKey;
     get s(): StyleDef;
     static ɵfac: i0.ɵɵFactoryDeclaration<CustomStatusLabelComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CustomStatusLabelComponent, "custom-status-label", never, { "status": { "alias": "status"; "required": true; }; "uppercase": { "alias": "uppercase"; "required": false; }; "extraText": { "alias": "extraText"; "required": false; }; }, {}, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CustomStatusLabelComponent, "custom-status-label", never, { "labelKey": { "alias": "labelKey"; "required": false; }; "status": { "alias": "status"; "required": true; }; "uppercase": { "alias": "uppercase"; "required": false; }; "extraText": { "alias": "extraText"; "required": false; }; }, {}, never, never, true, never>;
 }
 export {};

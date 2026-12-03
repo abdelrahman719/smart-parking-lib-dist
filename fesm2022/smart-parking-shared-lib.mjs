@@ -11374,10 +11374,9 @@ class CustomDateTimeFormComponent {
             ? triggerRect.right - width
             : triggerRect.left;
         const left = Math.min(Math.max(this.viewportEdgeGap, anchorLeft), window.innerWidth - width - this.viewportEdgeGap);
-        panel.style.setProperty('max-height', 'none', 'important');
-        panel.style.setProperty('overflow-y', 'visible', 'important');
-        // Include padding and borders: scrollHeight omits borders and can create a false scrollbar.
-        const naturalHeight = Math.ceil(panel.getBoundingClientRect().height);
+        // Measure the content without expanding the panel: expanding it resets scrollTop.
+        // scrollHeight includes padding; the offset/client difference adds the borders.
+        const naturalHeight = panel.scrollHeight + panel.offsetHeight - panel.clientHeight;
         const spaceBelow = window.innerHeight - triggerRect.bottom - this.overlayGap - this.viewportEdgeGap;
         const spaceAbove = triggerRect.top - this.overlayGap - this.viewportEdgeGap;
         const fitsBelow = spaceBelow >= naturalHeight;
@@ -11397,12 +11396,8 @@ class CustomDateTimeFormComponent {
         panel.style.setProperty('width', `${Math.round(width)}px`, 'important');
         panel.style.setProperty('min-width', `${Math.round(width)}px`, 'important');
         panel.style.setProperty('max-width', `${Math.round(width)}px`, 'important');
-        if (shouldScroll) {
-            panel.style.setProperty('max-height', `${Math.round(maxHeight)}px`, 'important');
-            panel.style.setProperty('overflow-y', 'auto', 'important');
-        }
-        if (!shouldScroll)
-            panel.style.setProperty('overflow-y', 'hidden', 'important');
+        panel.style.setProperty('max-height', shouldScroll ? `${Math.round(maxHeight)}px` : 'none', 'important');
+        panel.style.setProperty('overflow-y', shouldScroll ? 'auto' : 'hidden', 'important');
         panel.style.setProperty('z-index', '999999', 'important');
         panel.style.setProperty('visibility', 'visible');
     }

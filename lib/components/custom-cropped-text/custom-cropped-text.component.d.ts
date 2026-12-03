@@ -6,9 +6,11 @@ export declare class CustomCroppedTextComponent {
     fallback: string;
     tooltipPosition: CustomCdkTooltipPosition;
     textClass: string;
+    /** Reading direction belongs to the value; the host keeps its parent's layout direction. */
+    dir: 'auto' | 'ltr' | 'rtl';
     get displayValue(): string;
     get isCropped(): boolean;
     get textClasses(): string;
     static ɵfac: i0.ɵɵFactoryDeclaration<CustomCroppedTextComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CustomCroppedTextComponent, "custom-cropped-text", never, { "value": { "alias": "value"; "required": false; }; "maxLength": { "alias": "maxLength"; "required": false; }; "fallback": { "alias": "fallback"; "required": false; }; "tooltipPosition": { "alias": "tooltipPosition"; "required": false; }; "textClass": { "alias": "textClass"; "required": false; }; }, {}, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CustomCroppedTextComponent, "custom-cropped-text", never, { "value": { "alias": "value"; "required": false; }; "maxLength": { "alias": "maxLength"; "required": false; }; "fallback": { "alias": "fallback"; "required": false; }; "tooltipPosition": { "alias": "tooltipPosition"; "required": false; }; "textClass": { "alias": "textClass"; "required": false; }; "dir": { "alias": "dir"; "required": false; }; }, {}, never, never, true, never>;
 }

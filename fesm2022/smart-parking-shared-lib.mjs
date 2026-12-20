@@ -8212,8 +8212,8 @@ const STYLES = {
     canceled_violation: {
         color: 'var(--tahakom-colors-neutral-dark)',
         dot: 'var(--tahakom-colors-neutral-normal-hover)',
-        bg: 'var(--tahakom-colors-neutral-lightest-active)',
-        border: 'var(--tahakom-colors-neutral-lightest-active)',
+        bg: 'var(--tahakom-colors-neutral-light)',
+        border: 'var(--tahakom-colors-neutral-light)',
         label: 'Canceled Violation',
     },
     completed: {
@@ -8232,8 +8232,8 @@ const STYLES = {
     scheduled: {
         color: 'var(--tahakom-colors-neutral-dark)',
         dot: 'var(--tahakom-colors-neutral-normal-hover)',
-        bg: 'var(--tahakom-colors-neutral-lightest-active)',
-        border: 'var(--tahakom-colors-neutral-lightest-active)',
+        bg: 'var(--tahakom-colors-neutral-light)',
+        border: 'var(--tahakom-colors-neutral-light)',
         label: 'Scheduled',
     },
     vehicle_available: {
@@ -8251,8 +8251,8 @@ const STYLES = {
     },
     deleted_by_employee: {
         color: 'var(--tahakom-colors-neutral-dark)',
-        bg: 'var(--tahakom-colors-neutral-lightest-active)',
-        border: 'var(--tahakom-colors-neutral-lightest-active)',
+        bg: 'var(--tahakom-colors-neutral-light)',
+        border: 'var(--tahakom-colors-neutral-light)',
         label: 'Deleted by Employee',
     },
     submitted: {
@@ -8277,8 +8277,8 @@ const STYLES = {
     withdrawn: {
         color: 'var(--tahakom-colors-neutral-dark)',
         dot: 'var(--tahakom-colors-neutral-normal-hover)',
-        bg: 'var(--tahakom-colors-neutral-lightest-active)',
-        border: 'var(--tahakom-colors-neutral-lightest-active)',
+        bg: 'var(--tahakom-colors-neutral-light)',
+        border: 'var(--tahakom-colors-neutral-light)',
         label: 'Withdrawn',
     },
     paid: { color: '#12AB6C', bg: '#e4f2ec', border: '#12AB6C', label: 'PAID' },
@@ -8308,14 +8308,14 @@ const STYLES = {
     },
     deleted: {
         color: 'var(--tahakom-colors-neutral-dark, #1F2A37)',
-        bg: 'var(--tahakom-colors-neutral-lightest-active, #f3f4f6)',
-        border: 'var(--tahakom-colors-neutral-lightest-active, #f3f4f6)',
+        bg: 'var(--tahakom-colors-neutral-light, #f3f4f6)',
+        border: 'var(--tahakom-colors-neutral-light, #f3f4f6)',
         label: 'Deleted',
     },
     archived: {
         color: 'var(--tahakom-colors-neutral-normal-hover)',
-        bg: 'var(--tahakom-colors-neutral-lightest-active)',
-        border: 'var(--tahakom-colors-neutral-lightest-active)',
+        bg: 'var(--tahakom-colors-neutral-light)',
+        border: 'var(--tahakom-colors-neutral-light)',
         label: 'Archived',
     },
     inprogress: {
@@ -8332,8 +8332,8 @@ const STYLES = {
     },
     open: {
         color: 'var(--tahakom-colors-neutral-normal-active, #384250)',
-        bg: 'var(--tahakom-colors-neutral-lightest-active, #F3F4F6)',
-        border: 'var(--tahakom-colors-neutral-lightest-active, #F3F4F6)',
+        bg: 'var(--tahakom-colors-neutral-light, #F3F4F6)',
+        border: 'var(--tahakom-colors-neutral-light, #F3F4F6)',
         label: 'Open',
     },
     running: {
@@ -8350,8 +8350,8 @@ const STYLES = {
     },
     past: {
         color: 'var(--tahakom-colors-neutral-dark)',
-        bg: 'var(--tahakom-colors-neutral-lightest-active)',
-        border: 'var(--tahakom-colors-neutral-lightest-active)',
+        bg: 'var(--tahakom-colors-neutral-light)',
+        border: 'var(--tahakom-colors-neutral-light)',
         label: 'Past',
     },
     default: {

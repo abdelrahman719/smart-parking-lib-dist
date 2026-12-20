@@ -15,7 +15,8 @@ export declare class CustomCalendarComponent {
     showCalendar: boolean;
     currentMonth: Date;
     days: Date[];
-    weekdays: string[];
+    private readonly translationService;
+    get weekdays(): readonly string[];
     constructor();
     toggleCalendar(): void;
     selectDate(date: Date): void;

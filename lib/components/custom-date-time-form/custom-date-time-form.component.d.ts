@@ -32,6 +32,7 @@ export declare class CustomDateTimeFormComponent implements OnInit, AfterViewChe
     private dateTimeTrigger?;
     private dateTimePanel?;
     private readonly zone;
+    private readonly translationService;
     private readonly overlayGap;
     private readonly viewportEdgeGap;
     private overlayListenersActive;
@@ -61,7 +62,7 @@ export declare class CustomDateTimeFormComponent implements OnInit, AfterViewChe
     onManualMinuteInput(event: Event): void;
     onManualInputBlur(part: TimePart): void;
     selectManualValue(event: Event): void;
-    get weekdays(): string[];
+    get weekdays(): readonly string[];
     getMonthName(): string;
     getYear(): number;
     isCurrentMonth(date: Date): boolean;

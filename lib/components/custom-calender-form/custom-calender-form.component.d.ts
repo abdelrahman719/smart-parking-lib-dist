@@ -1,10 +1,10 @@
 import { AfterViewChecked, ElementRef, EventEmitter, OnDestroy } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { IComponentFormError } from '../../interfaces';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslationService } from '../../services/translate/translation.service';
 import * as i0 from "@angular/core";
 export declare class CustomCalenderFormComponent implements AfterViewChecked, OnDestroy {
-    private translationService;
+    private readonly translationService;
     label: string;
     placeholder: string;
     filterDesign: boolean;
@@ -38,11 +38,11 @@ export declare class CustomCalenderFormComponent implements AfterViewChecked, On
     private _value;
     private onChange;
     private onTouched;
-    constructor(translationService: TranslateService);
+    constructor(translationService: TranslationService);
     ngOnInit(): void;
     get value(): Date | null;
     set value(val: Date | null);
-    get weekdays(): string[];
+    get weekdays(): readonly string[];
     writeValue(value: Date | null): void;
     registerOnChange(fn: any): void;
     registerOnTouched(fn: any): void;

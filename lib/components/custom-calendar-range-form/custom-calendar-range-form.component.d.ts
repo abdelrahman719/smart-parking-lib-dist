@@ -1,7 +1,7 @@
 import { EventEmitter, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { IComponentFormError } from '../../interfaces';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslationService } from '../../services/translate/translation.service';
 import * as i0 from "@angular/core";
 export interface DateRange {
     fromDate: Date | null;
@@ -13,7 +13,7 @@ export interface DateRangeString {
     toDate: string | null;
 }
 export declare class CustomCalendarRangeFormComponent implements OnInit {
-    private translationService;
+    private readonly translationService;
     label: string;
     placeholder: string;
     filterDesign: boolean;
@@ -61,7 +61,7 @@ export declare class CustomCalendarRangeFormComponent implements OnInit {
     tempFromDate: Date | null;
     tempToDate: Date | null;
     hoveredDate: Date | null;
-    constructor(translationService: TranslateService);
+    constructor(translationService: TranslationService);
     ngOnInit(): void;
     private applyValueInput;
     /**
@@ -69,7 +69,7 @@ export declare class CustomCalendarRangeFormComponent implements OnInit {
      * (DateRangeString when stringMode, DateRange otherwise).
      */
     private patchControl;
-    get weekdays(): string[];
+    get weekdays(): readonly string[];
     toggleCalendar(): void;
     cancelSelection(): void;
     applySelection(): void;

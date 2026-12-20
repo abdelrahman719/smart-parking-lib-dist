@@ -2409,30 +2409,32 @@ class ActivityTimePipe {
     }
     transform(value, lang = this.translation.currentLang(), mode = 'absolute', format = 'dateTime', timezoneMode = 'local') {
         const resolvedLang = lang ?? this.translation.currentLang();
-        if (mode === 'relative') {
-            return formatRelativeActivityTime(value instanceof Date || typeof value === 'string' ? value : null, resolvedLang, {
-                locale: resolvedLang,
-                showTime: format !== 'dateOnly',
-            });
-        }
-        const formatted = formatActivityTime(value, resolvedLang, {
-            locale: resolvedLang,
-            format,
-            timezoneMode,
-        });
+        const formatted = mode === 'relative'
+            ? formatRelativeActivityTime(value instanceof Date || typeof value === 'string' ? value : null, resolvedLang, { locale: resolvedLang, showTime: format !== 'dateOnly' })
+            : formatActivityTime(value, resolvedLang, { locale: resolvedLang, format, timezoneMode });
         if (formatted === '-')
             return formatted;
-        // Isolate Arabic words so the fields within each date or time stay in order.
-        const isolate = (text) => `\u2066${text.replace(/\p{Script=Arabic}+/gu, '\u2067$&\u2069')}\u2069`;
         if (resolvedLang.startsWith('ar')) {
             const dateAndTime = formatted.match(/^(.+?)(,?\s+(?:(?:-|في)\s+)?)(\d{1,2}:\d{2}.*)$/u);
             if (dateAndTime) {
                 const [, date, separator, time] = dateAndTime;
-                return `\u2067${this.isolateArabicDate(date)}${separator}${isolate(time)}\u2069`;
+                return `\u2067${this.isolateArabicDate(date)}${separator}${this.isolateArabicTime(time)}\u2069`;
             }
-            return /^\d+\s*:/.test(formatted) ? isolate(formatted) : this.isolateArabicDate(formatted);
+            if (mode === 'relative')
+                return formatted;
+            return /^\d+\s*:/.test(formatted) ? this.isolateArabicTime(formatted) : this.isolateArabicDate(formatted);
         }
-        return isolate(formatted);
+        return mode === 'relative'
+            ? formatted
+            : `\u2066${formatted.replace(/\p{Script=Arabic}+/gu, '\u2067$&\u2069')}\u2069`;
+    }
+    isolateArabicTime(time) {
+        const match = time.match(/^(\d{1,2}(?:\s*:\s*\d{2}){1,2})\s*([صم])$/u);
+        if (!match)
+            return `\u2066${time}\u2069`;
+        const [, clock, dayPeriod] = match;
+        // Order the clock and period right to left while reading the clock digits left to right.
+        return `\u2067\u2066${clock}\u2069 ${dayPeriod}\u2069`;
     }
     isolateArabicDate(date) {
         const monthFirst = date.match(/^(\D+?) (\d{1,2})(, \d{4})?$/u);

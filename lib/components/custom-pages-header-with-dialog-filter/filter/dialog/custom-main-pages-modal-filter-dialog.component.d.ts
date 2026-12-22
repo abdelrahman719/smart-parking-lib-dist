@@ -1,5 +1,6 @@
 import { OnChanges, SimpleChanges } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
+import { VehiclePlateValue } from '../../../custom-vehicle-plate-number/custom-vehicle-plate-number.component';
 import type { IDropdownOption, IUserLookup } from '../../../../interfaces/components/dropdown.interface';
 import type { FilterCustomTemplateContext, FilterSelections, FilterValue, NormalizedFilterConfigItem } from '../custom-main-pages-modal-filter.models';
 import * as i0 from "@angular/core";
@@ -12,6 +13,7 @@ export declare class CustomMainPagesModalFilterDialogComponent implements OnChan
     configs: readonly NormalizedFilterConfigItem[];
     draftValues: FilterSelections;
     searchText: string;
+    showSearch: boolean;
     searchInputPlaceholder: string;
     validateNumber: boolean;
     private readonly fb;
@@ -39,6 +41,8 @@ export declare class CustomMainPagesModalFilterDialogComponent implements OnChan
     onSearchChange(value: string): void;
     resetDraft(): void;
     apply(): void;
+    readonly plateValues: import("@angular/core").Signal<Record<string, VehiclePlateValue>>;
+    onPlateChange(config: NormalizedFilterConfigItem, value: VehiclePlateValue): void;
     templateContext(config: NormalizedFilterConfigItem): FilterCustomTemplateContext;
     private ensureInternalControls;
     private loadDraft;
@@ -53,6 +57,5 @@ export declare class CustomMainPagesModalFilterDialogComponent implements OnChan
     private cloneSelections;
     private cloneValue;
     static ɵfac: i0.ɵɵFactoryDeclaration<CustomMainPagesModalFilterDialogComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CustomMainPagesModalFilterDialogComponent, "custom-main-pages-modal-filter-dialog", never, { "configs": { "alias": "configs"; "required": false; }; "draftValues": { "alias": "draftValues"; "required": false; }; "searchText": { "alias": "searchText"; "required": false; }; "searchInputPlaceholder": { "alias": "searchInputPlaceholder"; "required": false; }; "validateNumber": { "alias": "validateNumber"; "required": false; }; }, {}, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CustomMainPagesModalFilterDialogComponent, "custom-main-pages-modal-filter-dialog", never, { "configs": { "alias": "configs"; "required": false; }; "draftValues": { "alias": "draftValues"; "required": false; }; "searchText": { "alias": "searchText"; "required": false; }; "showSearch": { "alias": "showSearch"; "required": false; }; "searchInputPlaceholder": { "alias": "searchInputPlaceholder"; "required": false; }; "validateNumber": { "alias": "validateNumber"; "required": false; }; }, {}, never, never, true, never>;
 }
-//# sourceMappingURL=custom-main-pages-modal-filter-dialog.component.d.ts.map

@@ -9,6 +9,9 @@ export declare class CustomCounterInputComponent implements OnInit, OnChanges {
     min: number;
     max: number | null;
     disabled: boolean;
+    variant: 'default' | 'outlined';
+    unitLabel: string;
+    inputLabel: string;
     headerTemplate?: TemplateRef<unknown>;
     validation: IComponentFormError[];
     name: string;
@@ -18,6 +21,7 @@ export declare class CustomCounterInputComponent implements OnInit, OnChanges {
     ngOnInit(): void;
     ngOnChanges(changes: SimpleChanges): void;
     private rawValue;
+    protected get outlinedValueWidth(): number;
     private asNumberOrNull;
     private clamp;
     private setValue;
@@ -37,5 +41,5 @@ export declare class CustomCounterInputComponent implements OnInit, OnChanges {
     private listenToControlChanges;
     showError(): boolean;
     static ɵfac: i0.ɵɵFactoryDeclaration<CustomCounterInputComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CustomCounterInputComponent, "custom-counter-input", never, { "parentForm": { "alias": "parentForm"; "required": true; }; "controlName": { "alias": "controlName"; "required": true; }; "step": { "alias": "step"; "required": false; }; "min": { "alias": "min"; "required": false; }; "max": { "alias": "max"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; "headerTemplate": { "alias": "headerTemplate"; "required": false; }; "validation": { "alias": "validation"; "required": false; }; "name": { "alias": "name"; "required": false; }; }, { "valueChange": "valueChange"; }, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<CustomCounterInputComponent, "custom-counter-input", never, { "parentForm": { "alias": "parentForm"; "required": true; }; "controlName": { "alias": "controlName"; "required": true; }; "step": { "alias": "step"; "required": false; }; "min": { "alias": "min"; "required": false; }; "max": { "alias": "max"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; "variant": { "alias": "variant"; "required": false; }; "unitLabel": { "alias": "unitLabel"; "required": false; }; "inputLabel": { "alias": "inputLabel"; "required": false; }; "headerTemplate": { "alias": "headerTemplate"; "required": false; }; "validation": { "alias": "validation"; "required": false; }; "name": { "alias": "name"; "required": false; }; }, { "valueChange": "valueChange"; }, never, never, true, never>;
 }

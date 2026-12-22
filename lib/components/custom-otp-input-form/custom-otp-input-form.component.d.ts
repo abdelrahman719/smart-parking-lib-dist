@@ -28,8 +28,4 @@ export declare class CustomOtpInputFormComponent implements OnInit, AfterViewIni
     onInput(e: Event, i: number): void;
     onKeyDown(e: KeyboardEvent, i: number): void;
     onPaste(e: ClipboardEvent, i: number): void;
-    get indexes(): number[];
-    private isRtl;
-    static ɵfac: i0.ɵɵFactoryDeclaration<CustomOtpInputFormComponent, never>;
-    static ɵcmp: i0.ɵɵComponentDeclaration<CustomOtpInputFormComponent, "custom-otp-input-form", never, { "parentForm": { "alias": "parentForm"; "required": true; }; "controlName": { "alias": "controlName"; "required": true; }; "showError": { "alias": "showError"; "required": false; }; "length": { "alias": "length"; "required": false; }; }, {}, never, never, true, never>;
-}
+    get indexe

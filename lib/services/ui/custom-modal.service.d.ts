@@ -1,4 +1,4 @@
-import { ComponentRef, InjectionToken, Type, TemplateRef } from '@angular/core';
+import { ComponentRef, InjectionToken, Type } from '@angular/core';
 import { CustomModalComponent } from '../../components/custom-modal/custom-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import * as i0 from "@angular/core";
@@ -16,11 +16,6 @@ export interface ModalOpenOptions<TInputs = unknown> {
     titleMarkerColor?: string;
     overlayClickClose?: boolean;
     showHeader?: boolean;
-    closeButtonDisabled?: boolean;
-    headerTemplate?: TemplateRef<{
-        $implicit: string;
-        close: (result?: unknown) => void;
-    }>;
 }
 export interface ModalRef<TChild, TResult = unknown> {
     modalComponentRef: ComponentRef<CustomModalComponent>;
@@ -43,3 +38,4 @@ export declare class CustomModalService {
     static ɵfac: i0.ɵɵFactoryDeclaration<CustomModalService, never>;
     static ɵprov: i0.ɵɵInjectableDeclaration<CustomModalService>;
 }
+//# sourceMappingURL=custom-modal.service.d.ts.map

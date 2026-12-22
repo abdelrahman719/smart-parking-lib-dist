@@ -1,7 +1,7 @@
 import { EventEmitter, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { IComponentFormError } from '../../interfaces';
-import { TranslationService } from '../../services/translate/translation.service';
+import { TranslateService } from '@ngx-translate/core';
 import * as i0 from "@angular/core";
 export interface DateRange {
     fromDate: Date | null;
@@ -13,7 +13,7 @@ export interface DateRangeString {
     toDate: string | null;
 }
 export declare class CustomCalendarRangeFormComponent implements OnInit {
-    private readonly translationService;
+    private translationService;
     label: string;
     placeholder: string;
     filterDesign: boolean;
@@ -61,7 +61,7 @@ export declare class CustomCalendarRangeFormComponent implements OnInit {
     tempFromDate: Date | null;
     tempToDate: Date | null;
     hoveredDate: Date | null;
-    constructor(translationService: TranslationService);
+    constructor(translationService: TranslateService);
     ngOnInit(): void;
     private applyValueInput;
     /**
@@ -69,7 +69,7 @@ export declare class CustomCalendarRangeFormComponent implements OnInit {
      * (DateRangeString when stringMode, DateRange otherwise).
      */
     private patchControl;
-    get weekdays(): readonly string[];
+    get weekdays(): string[];
     toggleCalendar(): void;
     cancelSelection(): void;
     applySelection(): void;
@@ -119,3 +119,4 @@ export declare class CustomCalendarRangeFormComponent implements OnInit {
     static ɵfac: i0.ɵɵFactoryDeclaration<CustomCalendarRangeFormComponent, never>;
     static ɵcmp: i0.ɵɵComponentDeclaration<CustomCalendarRangeFormComponent, "custom-calendar-range-form", never, { "label": { "alias": "label"; "required": false; }; "placeholder": { "alias": "placeholder"; "required": false; }; "filterDesign": { "alias": "filterDesign"; "required": false; }; "labelClass": { "alias": "labelClass"; "required": false; }; "calendarPopUpClass": { "alias": "calendarPopUpClass"; "required": false; }; "calendarInputClass": { "alias": "calendarInputClass"; "required": false; }; "calendarContainerClass": { "alias": "calendarContainerClass"; "required": false; }; "componentClass": { "alias": "componentClass"; "required": false; }; "minDate": { "alias": "minDate"; "required": false; }; "maxDate": { "alias": "maxDate"; "required": false; }; "controlName": { "alias": "controlName"; "required": true; }; "parentForm": { "alias": "parentForm"; "required": true; }; "validation": { "alias": "validation"; "required": true; }; "name": { "alias": "name"; "required": true; }; "disabled": { "alias": "disabled"; "required": false; }; "height": { "alias": "height"; "required": false; }; "value": { "alias": "value"; "required": false; }; "stringMode": { "alias": "stringMode"; "required": false; }; "applyLabel": { "alias": "applyLabel"; "required": false; }; "cancelLabel": { "alias": "cancelLabel"; "required": false; }; }, { "valueChange": "valueChange"; }, never, never, true, never>;
 }
+//# sourceMappingURL=custom-calendar-range-form.component.d.ts.map
